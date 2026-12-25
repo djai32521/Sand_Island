@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>샌드 아일랜드 — 모래를 파고 쌓아 물길을 내는 입자 물리 퍼즐</title>
+<meta name="description" content="모래, 물, 눈, 용암이 알갱이 하나하나 움직이는 섬에서 물길을 내고 둑을 쌓아 마을을 지키는 퍼즐 게임. 여덟 폭 스테이지와 자유 모래판을 설치와 API 키 없이 PC와 모바일에서 바로 플레이.">
+<link rel="canonical" href="https://djai32521.github.io/Sand_Island/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="샌드 아일랜드 — 모래를 파고 쌓아 물길을 내는 입자 물리 퍼즐">
+<meta property="og:description" content="파고, 붓고, 녹여서 마을을 지키세요. 알갱이 물리로 움직이는 여덟 폭 병풍 스테이지.">
+<meta property="og:url" content="https://djai32521.github.io/Sand_Island/">
+<meta property="og:image" content="https://djai32521.github.io/Sand_Island/og.png">
+<meta name="theme-color" content="#23395b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23f1e4c6'/><circle cx='68' cy='30' r='15' fill='%23c8402c'/><path d='M0 78 38 40l28 30 14-12 20 20v22H0z' fill='%23d79b45'/><path d='M0 84q25-12 50 0t50 0v16H0z' fill='%23264f82'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <b class="brand" data-i18n="appName">샌드 아일랜드</b>
+  <div class="tools">
+    <span id="demoBadge" class="badge" hidden>DEMO</span>
+    <button id="soundBtn" aria-label="sound">🔊</button>
+    <button id="langBtn" aria-label="language">EN</button>
+    <button id="keyBtn" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+
+<main id="menu" class="menu">
+  <div class="intro">
+    <h1 data-i18n="heroTitle"></h1>
+    <p data-i18n="heroSub"></p>
+  </div>
+  <div id="screen" class="screen"></div>
+  <div class="mrow">
+    <button id="playBtn" class="primary big" data-i18n="play">시작하기</button>
+    <button id="freeBtn" class="big" data-i18n="free">자유 모래판</button>
+    <button id="aiBtn" class="big" data-i18n="aiBtn">도전 지형</button>
+    <span id="bestLine" class="best"></span>
+  </div>
+</main>
+
+<main id="game" class="game" hidden>
+  <section class="info">
+    <h2 id="gTitle"></h2>
+    <p id="gHint"></p>
+    <ul id="gGoals"></ul>
+  </section>
+  <div class="frame" id="frame"><canvas id="cv" width="240" height="160"></canvas><canvas id="ov" aria-label="sand island"></canvas></div>
+  <section class="bar">
+    <div id="toolBox" class="toolbox" role="toolbar"></div>
+    <div class="sizes" id="sizes" role="group"></div>
+    <div class="acts">
+      <button id="goBtn" class="primary"></button>
+      <button id="reBtn" data-i18n="reset">다시</button>
+      <button id="listBtn" data-i18n="list">목록</button>
+    </div>
+  </section>
+</main>
+
+<section id="cardScr" class="overlay" hidden><div class="card" id="card"></div></section>
+
+<aside id="ad-slot" hidden></aside>
+<footer class="foot">
+  <span data-i18n="foot"></span>
+  <a href="https://github.com/djai32521/Sand_Island" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<dialog id="aiDlg">
+  <h3 data-i18n="aiTitle"></h3>
+  <p class="muted" id="aiNote"></p>
+  <label><span data-i18n="aiAsk"></span><input id="aiIn" maxlength="60" data-i18n-ph="aiPh"></label>
+  <div class="row"><button id="aiClose" data-i18n="cancel">취소</button><button id="aiSample" data-i18n="aiSample"></button><button id="aiGo" class="primary" data-i18n="aiGo"></button></div>
+</dialog>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">모델</span>
+      <select id="modelSel">
+        <option value="gemini-4-neon" data-i18n="mNeon">gemini-4-neon</option>
+        <option value="gemini-4-carbon" data-i18n="mCarbon">gemini-4-carbon</option>
+        <option value="gemini-helium" data-i18n="mHelium">gemini-helium</option>
+        <option value="custom" data-i18n="mCustom">직접 입력…</option>
+      </select>
+    </label>
+    <input id="modelIn" placeholder="gemini-…" hidden>
+    <div class="row"><button value="cancel" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
